@@ -30,7 +30,7 @@ if [[ -r $selection ]]; then
 fi
 
 is_mac_theme=0
-if [[ $current_theme == "macshell" || $current_theme == "macshell-light" || -f "$state_dir/standalone" ]]; then
+if [[ $current_theme == "macshell" || $current_theme == "macshell-light" ]]; then
   is_mac_theme=1
 fi
 

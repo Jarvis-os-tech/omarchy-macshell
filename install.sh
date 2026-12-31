@@ -9,7 +9,6 @@ LOCAL_LIB="$HOME/.local/lib/wacos-genie"
 
 BUILD_APPS=0
 BUILD_GENIE=0
-THEME_ONLY=0
 APPLY_THEME=1
 
 for arg in "$@"; do
@@ -17,20 +16,19 @@ for arg in "$@"; do
     --with-apps) BUILD_APPS=1 ;;
     --with-genie) BUILD_GENIE=1 ;;
     --all) BUILD_APPS=1; BUILD_GENIE=1 ;;
-    --theme-only) THEME_ONLY=1 ;;
     --no-theme) APPLY_THEME=0 ;;
     -h|--help)
       cat <<'EOF'
 Usage: ./install.sh [OPTIONS]
 
-Installs MacShell as a complete desktop shell for Omarchy (Hyprland + Quickshell).
+Installs MacShell as a theme-isolated macOS shell setup for Omarchy (Hyprland + Quickshell).
+Activates when you select the 'Macshell' theme and restores your previous setup on any other theme.
 
 Options:
   --with-apps    Build and install the 5 standalone Qt Quick companion apps
   --with-genie   Build and install the native C++/GLES3 Hyprland Genie plugin
   --all          Same as --with-apps --with-genie
-  --theme-only   Only activate MacShell while the Macshell theme is selected
-  --no-theme     Keep your current Omarchy color theme (still enables full shell)
+  --no-theme     Install without switching to the Macshell theme right away
   -h, --help     Show this help message
 EOF
       exit 0
@@ -101,13 +99,8 @@ if [[ $BUILD_APPS -eq 1 ]]; then
   done
 fi
 
-if [[ $THEME_ONLY -eq 1 ]]; then
-  rm -f "$STATE_DIR/standalone"
-  echo "Mode: theme-only (MacShell activates when theme is set to 'Macshell')."
-else
-  touch "$STATE_DIR/standalone"
-  echo "Mode: standalone shell (MacShell stays active across all Omarchy themes)."
-fi
+rm -f "$STATE_DIR/standalone"
+echo "Mode: theme-isolated (activates when theme is set to 'Macshell')."
 
 if [[ $APPLY_THEME -eq 1 ]] && command -v omarchy >/dev/null 2>&1; then
   echo "Applying Macshell theme..."

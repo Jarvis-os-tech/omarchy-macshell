@@ -6,7 +6,7 @@ Inspired by [WacOS](https://github.com/smartworldarafath/WacOS) (Windows 11 nati
 
 ## Features
 
-- **Standalone full shell by default** — stays active across any Omarchy color theme (`--theme-only` keeps it scoped to the `Macshell` theme).
+- **Theme-isolated by default** — activates only when the `Macshell` theme is selected, and cleanly restores your previous `shell.json`, bar, dock, and Hyprland config when you switch to any other theme.
 - **Split Liquid Glass menu bar (`macshell.wacos-bar`)** — Omarchy OS menu, active app menus, workspace indicators, tray drawer, and status controls.
 - **macOS-style Dock (`macshell.wacos-dock`)** — parabolic magnification wave, `first-app` / `hidden` / `always` auto-hide, Downloads & Documents stacks (grid/fan), Trash can, and Genie minimize/restore integration.
 - **Control Center (`macshell.wacos-control-center`)** — Wi-Fi, Bluetooth, DND, Animations, Display brightness, Sound volume, and native MPRIS media controls.
@@ -19,19 +19,18 @@ Inspired by [WacOS](https://github.com/smartworldarafath/WacOS) (Windows 11 nati
 
 ## Quick Install
 
-`./install.sh` sets up **MacShell as your complete desktop shell** immediately — it checks recommended tools, installs all plugins, theme, Hyprland glass/traffic-lights config, hooks, and CLI helper, enables standalone mode, applies `Macshell`, and restarts `omarchy-shell`:
+`./install.sh` installs **MacShell as a theme-isolated setup** — it checks recommended tools, installs the theme, all plugins, Hyprland glass/traffic-lights hooks, and CLI helper, switches to the `Macshell` theme, and restarts `omarchy-shell`. Switching to any other Omarchy theme cleanly restores your previous shell layout and Hyprland config.
 
 ```bash
 git clone https://github.com/Jarvis-os-tech/omarchy-macshell.git
 cd omarchy-macshell
 chmod +x install.sh uninstall.sh
-./install.sh              # full MacShell setup (bar, dock, widgets, overlays, glass, theme)
+./install.sh              # install theme, plugins, hooks, and activate Macshell
 ./install.sh --all        # also builds wacos-genie native plugin and 5 Qt Quick apps
 ```
 
 Optional flags:
-- `--no-theme` — keep your current Omarchy color theme while enabling the full MacShell layout
-- `--theme-only` — activate MacShell only when the `Macshell` theme is selected
+- `--no-theme` — install everything without switching to `Macshell` right away
 - `--with-apps` — build and install the 5 standalone Qt Quick companion apps
 - `--with-genie` — build and install the experimental C++/GLES3 Hyprland Genie plugin to `~/.local/lib/wacos-genie/`
 
@@ -41,7 +40,7 @@ Optional flags:
 ./uninstall.sh
 ```
 
-Removes standalone mode, restores your previous `shell.json` and Hyprland config, deletes the `macshell.wacos-*` (and any legacy `gopi.wacos-*`) plugins, hooks, theme, and CLI helper, and restarts `omarchy-shell`.
+Restores your previous `shell.json` and Hyprland config, deletes the `macshell.wacos-*` (and any legacy `gopi.wacos-*`) plugins, hooks, theme, and CLI helper, and restarts `omarchy-shell`.
 
 ## Default Shortcuts (MacShell Active)
 
@@ -76,7 +75,7 @@ Removes standalone mode, restores your previous `shell.json` and Hyprland config
 │   ├── macshell.wacos-widgets/
 │   ├── macshell.wacos-overlays/
 │   └── macshell.wacos-hotcorners/
-├── hooks/50-wacos-shell       # Theme-set & post-boot hook (standalone or theme-only)
+├── hooks/50-wacos-shell       # Theme-set & post-boot hook (activates/restores cleanly)
 ├── bin/wacos-genie            # Socket CLI for the native Hyprland Genie plugin
 ├── plugins/wacos-genie/       # C++23 / GLES3 Hyprland Genie shader plugin (WIP)
 ├── apps/                      # Standalone C++ / Qt Quick companion apps

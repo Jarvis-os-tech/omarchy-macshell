@@ -7,7 +7,7 @@ LOCAL_BIN="$HOME/.local/bin"
 LOCAL_LIB="$HOME/.local/lib/wacos-genie"
 GLASS_TOGGLE="$HOME/.local/state/omarchy/toggles/hypr/zz-macshell-glass.lua"
 
-echo "Disabling MacShell standalone mode..."
+echo "Removing MacShell Hyprland override..."
 rm -f "$STATE_DIR/standalone" "$GLASS_TOGGLE"
 
 if [[ -x "$OMARCHY_CFG/hooks/theme-set.d/50-wacos-shell" ]]; then
