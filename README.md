@@ -35,6 +35,8 @@ Inspired by [WacOS](https://github.com/smartworldarafath/WacOS) (Windows 11 nati
 ## Quick Install
 
 ```bash
+git clone https://github.com/Jarvis-os-tech/omarchy-macshell.git
+cd omarchy-macshell
 chmod +x install.sh
 ./install.sh              # theme, shell plugins, hooks, and CLI helper
 ./install.sh --all        # also builds wacos-genie plugin and Qt Quick apps
