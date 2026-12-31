@@ -2,7 +2,7 @@
 Type=Application
 Name=System Settings
 Comment=Complete macOS-style System Settings for Omarchy (Appearance, Displays, Sound, Network, Bluetooth, Power & Idle, Keyboard, Desktop & Plugins, Default Apps, Privacy, Updates, Hooks, About)
-Exec=/home/gopi/.local/bin/wacos-settings
+Exec=wacos-settings
 Icon=wacos-settings
 Terminal=false
 Categories=Settings;DesktopSettings;

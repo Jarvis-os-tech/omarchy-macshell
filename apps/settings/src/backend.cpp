@@ -1232,7 +1232,7 @@ QVariantList Backend::parsePluginList(const QString &output) {
                 {QStringLiteral("source"), m.captured(3)},
                 {QStringLiteral("kind"), m.captured(4)},
                 {QStringLiteral("name"), m.captured(5).trimmed()},
-                {QStringLiteral("isWacos"), id.contains(QStringLiteral("wacos")) || id == QStringLiteral("gopi.lock")},
+                {QStringLiteral("isWacos"), id.contains(QStringLiteral("wacos")) || id.contains(QStringLiteral("macshell"))},
             };
         }
     }
@@ -1277,12 +1277,12 @@ void Backend::refreshPlugins() {
             });
     }
     if (m_tools.value(QStringLiteral("omarchy-shell")).toBool()) {
-        run(QStringLiteral("omarchy-shell"), {QStringLiteral("gopi.wacos-widgets"), QStringLiteral("status")},
+        run(QStringLiteral("omarchy-shell"), {QStringLiteral("macshell.wacos-widgets"), QStringLiteral("status")},
             [this](int code, const QByteArray &out, const QByteArray &) {
                 m_widgetsState = (code == 0) ? parseWidgetsStatusJson(out) : QVariantMap{{QStringLiteral("available"), false}};
                 emit pluginsChanged();
             }, 3000);
-        run(QStringLiteral("omarchy-shell"), {QStringLiteral("gopi.wacos-hotcorners"), QStringLiteral("status")},
+        run(QStringLiteral("omarchy-shell"), {QStringLiteral("macshell.wacos-hotcorners"), QStringLiteral("status")},
             [this](int code, const QByteArray &out, const QByteArray &) {
                 m_hotcornersState = (code == 0) ? parseHotcornersStatusJson(out) : QVariantMap{{QStringLiteral("available"), false}};
                 emit pluginsChanged();
@@ -1310,7 +1310,7 @@ void Backend::setPluginEnabled(const QString &id, bool enabled) {
 void Backend::callWidgetsIpc(const QString &method, const QString &arg) {
     static const QSet<QString> allowed{QStringLiteral("show"), QStringLiteral("hide"), QStringLiteral("toggle"), QStringLiteral("openGallery"), QStringLiteral("setPreset"), QStringLiteral("setSide"), QStringLiteral("setClockMode")};
     if (!allowed.contains(method)) return;
-    QStringList args = {QStringLiteral("gopi.wacos-widgets"), method};
+    QStringList args = {QStringLiteral("macshell.wacos-widgets"), method};
     if (!arg.isEmpty()) args << arg;
     run(QStringLiteral("omarchy-shell"), args, [this, method](int code, const QByteArray &, const QByteArray &err) {
         if (code == 0) { setStatus(tr("Updated desktop widgets (%1)").arg(method)); refreshPlugins(); }
@@ -1319,7 +1319,7 @@ void Backend::callWidgetsIpc(const QString &method, const QString &arg) {
 }
 
 void Backend::setHotcornersEnabled(bool enabled) {
-    run(QStringLiteral("omarchy-shell"), {QStringLiteral("gopi.wacos-hotcorners"), QStringLiteral("setEnabled"), enabled ? QStringLiteral("true") : QStringLiteral("false")},
+    run(QStringLiteral("omarchy-shell"), {QStringLiteral("macshell.wacos-hotcorners"), QStringLiteral("setEnabled"), enabled ? QStringLiteral("true") : QStringLiteral("false")},
         [this, enabled](int code, const QByteArray &, const QByteArray &err) {
             if (code == 0) { setStatus(enabled ? tr("Hot Corners enabled") : tr("Hot Corners disabled")); refreshPlugins(); }
             else setError(QString::fromUtf8(err).trimmed());
@@ -1328,7 +1328,7 @@ void Backend::setHotcornersEnabled(bool enabled) {
 
 void Backend::setHotcornerAction(const QString &corner, const QString &action) {
     if (corner.isEmpty() || action.isEmpty()) return;
-    run(QStringLiteral("omarchy-shell"), {QStringLiteral("gopi.wacos-hotcorners"), QStringLiteral("setCorner"), corner, action},
+    run(QStringLiteral("omarchy-shell"), {QStringLiteral("macshell.wacos-hotcorners"), QStringLiteral("setCorner"), corner, action},
         [this, corner, action](int code, const QByteArray &, const QByteArray &err) {
             if (code == 0) { setStatus(tr("Hot Corner %1 set to %2").arg(corner, action)); refreshPlugins(); }
             else setError(QString::fromUtf8(err).trimmed());
@@ -1597,9 +1597,9 @@ void Backend::openCompanion(const QString &desktopId) {
     QString binPath = findTool(desktopId);
     if (binPath.isEmpty()) {
         if (desktopId == QStringLiteral("wacos-force-quit"))
-            binPath = QStringLiteral("/home/gopi/Projects/omarchy-shell/apps/force-quit/build/wacos-force-quit");
+            binPath = QStringLiteral("wacos-force-quit");
         else if (desktopId == QStringLiteral("wacos-time-machine"))
-            binPath = QStringLiteral("/home/gopi/Projects/omarchy-shell/apps/time-machine/build/wacos-time-machine");
+            binPath = QStringLiteral("wacos-time-machine");
     }
     if (!binPath.isEmpty() && QFile::exists(binPath)) {
         if (!QProcess::startDetached(binPath, {}))

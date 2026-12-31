@@ -47,9 +47,9 @@ Item {
   property var screenBarSizes: ({})
   readonly property bool foregroundAnimationEnabled: false
   readonly property var hostedWidgetIds: [
-    "gopi.wacos-spotlight",
-    "gopi.wacos-control-center",
-    "gopi.wacos-launchpad"
+    "macshell.wacos-spotlight",
+    "macshell.wacos-control-center",
+    "macshell.wacos-launchpad"
   ]
   // Live mounted bar-widget instances: [{ id, screenName, item }]
   property var hostedWidgets: []
@@ -543,38 +543,38 @@ Item {
 
   function openSpotlight() {
     root.closeMenus()
-    var item = root.findHostedWidget("gopi.wacos-spotlight")
+    var item = root.findHostedWidget("macshell.wacos-spotlight")
     if (item && typeof item.togglePanel === "function") {
       item.togglePanel()
-    } else if (!root.summonBarWidget("gopi.wacos-spotlight")) {
-      Util.execArgv(["omarchy-shell", "gopi.wacos-spotlight", "toggle"])
+    } else if (!root.summonBarWidget("macshell.wacos-spotlight")) {
+      Util.execArgv(["omarchy-shell", "macshell.wacos-spotlight", "toggle"])
     }
   }
 
   function openControlCenter(viewName) {
     root.closeMenus()
-    var item = root.findHostedWidget("gopi.wacos-control-center")
+    var item = root.findHostedWidget("macshell.wacos-control-center")
     if (viewName && viewName.length > 0) {
       if (item && "activeView" in item && typeof item.open === "function") {
         item.activeView = String(viewName)
         item.open()
       } else {
-        Util.execArgv(["omarchy-shell", "gopi.wacos-control-center", "openView", String(viewName)])
+        Util.execArgv(["omarchy-shell", "macshell.wacos-control-center", "openView", String(viewName)])
       }
     } else if (item && typeof item.toggle === "function") {
       item.toggle()
-    } else if (!root.summonBarWidget("gopi.wacos-control-center")) {
-      Util.execArgv(["omarchy-shell", "gopi.wacos-control-center", "toggle"])
+    } else if (!root.summonBarWidget("macshell.wacos-control-center")) {
+      Util.execArgv(["omarchy-shell", "macshell.wacos-control-center", "toggle"])
     }
   }
 
   function openLaunchpad() {
     root.closeMenus()
-    var item = root.findHostedWidget("gopi.wacos-launchpad")
+    var item = root.findHostedWidget("macshell.wacos-launchpad")
     if (item && typeof item.togglePanel === "function") {
       item.togglePanel()
-    } else if (!root.summonBarWidget("gopi.wacos-launchpad")) {
-      Util.execArgv(["omarchy-shell", "gopi.wacos-launchpad", "toggle"])
+    } else if (!root.summonBarWidget("macshell.wacos-launchpad")) {
+      Util.execArgv(["omarchy-shell", "macshell.wacos-launchpad", "toggle"])
     }
   }
 
@@ -664,7 +664,7 @@ Item {
       return [
         { label: strings.t("app.about").arg(root.activeAppName), icon: "\u{F02FC}", action: function() { root.toggleMenu("about", root.activeScreenName) } },
         { kind: "separator" },
-        { label: strings.t("app.hide"), icon: "\u{F05AF}", shortcut: "⌘M", action: function() { Util.execArgv(["/home/gopi/.local/bin/wacos-genie", "minimize"]) } },
+        { label: strings.t("app.hide"), icon: "\u{F05AF}", shortcut: "⌘M", action: function() { Util.execArgv([Quickshell.env("HOME") + "/.local/bin/wacos-genie", "minimize"]) } },
         { label: strings.t("app.zoom"), icon: "\u{F05AF}", shortcut: "⌃⌘F", action: function() { Hyprland.dispatch("hl.dsp.window.fullscreen({ mode = \"maximized\" })") } },
         { label: strings.t("app.moveNext"), icon: "\u{F0142}", action: function() { root.moveWindowNextSpace() } },
         { kind: "separator" },
@@ -679,7 +679,7 @@ Item {
         { label: strings.t("file.newTerminal"), icon: "\u{F018D}", action: function() { Util.execArgv(["omarchy-launch-terminal"]) } },
         { label: strings.t("file.openFiles"), icon: "\u{F024B}", action: function() { root.execWithFallback("folio", ["xdg-open", Quickshell.env("HOME")]) } },
         { kind: "separator" },
-        { label: strings.t("file.quickLook"), icon: "\u{F0349}", action: function() { Util.execArgv(["omarchy-shell", "gopi.wacos-spotlight", "openTab", "files"]) } },
+        { label: strings.t("file.quickLook"), icon: "\u{F0349}", action: function() { Util.execArgv(["omarchy-shell", "macshell.wacos-spotlight", "openTab", "files"]) } },
         { kind: "separator" },
         { label: strings.t("file.screenshot"), icon: "\u{F049F}", action: function() { Util.execArgv(["omarchy-capture-region"]) } },
         { label: strings.t("file.record"), icon: "\u{F049F}", action: function() { Util.execArgv(["omarchy-capture-screenrecording"]) } }
@@ -689,8 +689,8 @@ Item {
     if (name === "edit") {
       return [
         { label: strings.t("edit.spotlight"), icon: "\u{F0349}", shortcut: "⌘Space", action: function() { root.openSpotlight() } },
-        { label: strings.t("edit.clipboard"), icon: "\u{F014C}", action: function() { Util.execArgv(["omarchy-shell", "gopi.wacos-spotlight", "openTab", "clipboard"]) } },
-        { label: strings.t("edit.emoji"), icon: "\u{F01F5}", shortcut: "⌃⌘Space", action: function() { Util.execArgv(["omarchy-shell", "gopi.wacos-spotlight", "openTab", "emoji"]) } },
+        { label: strings.t("edit.clipboard"), icon: "\u{F014C}", action: function() { Util.execArgv(["omarchy-shell", "macshell.wacos-spotlight", "openTab", "clipboard"]) } },
+        { label: strings.t("edit.emoji"), icon: "\u{F01F5}", shortcut: "⌃⌘Space", action: function() { Util.execArgv(["omarchy-shell", "macshell.wacos-spotlight", "openTab", "emoji"]) } },
         { kind: "separator" },
         { label: strings.t("edit.assistant"), icon: "\u{F049F}", action: function() { root.openOverlay("assistant") } },
         { label: strings.t("edit.selectWorkspace"), icon: "\u{F0571}", action: function() { root.openOverlay("spaces") } }
@@ -702,10 +702,10 @@ Item {
         { label: strings.t("view.missionControl"), icon: "\u{F0571}", shortcut: "⌃↑", action: function() { root.openOverlay("missionControl") } },
         { label: strings.t("view.spaces"), icon: "\u{F0571}", action: function() { root.openOverlay("spaces") } },
         { kind: "separator" },
-        { label: strings.t("view.appearance"), icon: "\u{F050E}", action: function() { Util.execArgv(["omarchy-shell", "gopi.wacos-control-center", "toggle"]) } },
+        { label: strings.t("view.appearance"), icon: "\u{F050E}", action: function() { Util.execArgv(["omarchy-shell", "macshell.wacos-control-center", "toggle"]) } },
         { label: strings.t("view.nightLight"), icon: "\u{F0594}", action: function() { Util.execArgv(["omarchy-toggle-nightlight"]) } },
         { label: strings.t("view.gaps"), icon: "\u{F05AF}", action: function() { Util.execArgv(["omarchy-hyprland-window-gaps-toggle"]) } },
-        { label: strings.t("view.widgets"), icon: "\u{F056E}", action: function() { Util.execArgv(["omarchy-shell", "gopi.wacos-widgets", "toggleGallery"]) } },
+        { label: strings.t("view.widgets"), icon: "\u{F056E}", action: function() { Util.execArgv(["omarchy-shell", "macshell.wacos-widgets", "toggleGallery"]) } },
         { kind: "separator" },
         { label: strings.t("view.fullscreen"), icon: "\u{F05AF}", shortcut: "⌃⌘F", action: function() { Hyprland.dispatch("hl.dsp.window.fullscreen({ mode = \"fullscreen\" })") } }
       ]
@@ -713,7 +713,7 @@ Item {
 
     if (name === "window") {
       return [
-        { label: strings.t("window.minimize"), icon: "\u{F05AF}", action: function() { Util.execArgv(["/home/gopi/.local/bin/wacos-genie", "minimize"]) } },
+        { label: strings.t("window.minimize"), icon: "\u{F05AF}", action: function() { Util.execArgv([Quickshell.env("HOME") + "/.local/bin/wacos-genie", "minimize"]) } },
         { label: strings.t("window.zoom"), icon: "\u{F05AF}", action: function() { Hyprland.dispatch("hl.dsp.window.fullscreen({ mode = \"maximized\" })") } },
         { label: strings.t("window.center"), icon: "\u{F05AF}", action: function() { Hyprland.dispatch("hl.dsp.window.center()") } },
         { kind: "separator" },
@@ -1506,7 +1506,7 @@ Item {
       // ── Hosted bar-widget anchors (IPC + PopupCard positioning) ────────────
       // Mounts bar-widget-only WacOS plugins invisibly anchored near the right
       // pill so their ShellIpc handlers and shell.summon/toggle work under
-      // gopi.wacos-bar without duplicating icons on the menu bar.
+      // macshell.wacos-bar without duplicating icons on the menu bar.
       Item {
         id: hostedWidgetHost
         anchors.top: rightPill.top

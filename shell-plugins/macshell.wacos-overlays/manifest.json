@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "gopi.wacos-overlays",
+  "id": "macshell.wacos-overlays",
   "name": "WacOS Overlays",
   "version": "1.0.0",
-  "author": "gopi",
+  "author": "omarchy-macshell",
   "description": "macOS-style Mission Control, Spaces, App Switcher, Notification Center, Power Dialog, Quick Look, and Assistant overlays",
   "kinds": [
     "overlay",

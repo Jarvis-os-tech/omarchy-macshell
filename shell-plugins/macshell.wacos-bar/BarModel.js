@@ -1,6 +1,6 @@
 .pragma library
 
-// Pure helper utilities for gopi.wacos-bar (no Qt item or shell dependencies).
+// Pure helper utilities for macshell.wacos-bar (no Qt item or shell dependencies).
 
 function clampText(value, maxLen) {
   var limit = maxLen > 0 ? maxLen : 64

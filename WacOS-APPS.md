@@ -1,6 +1,6 @@
 # WacOS -> Omarchy Shell App Decoupling Map
 
-Source inspected: `/home/gopi/Projects/omarchy-shell/WacOS/WacOS_2.0/rust-teste/apps/` (29 built-in Rust/Win32 apps).
+Source inspected: `WacOS/WacOS_2.0/rust-teste/apps/` (29 built-in Rust/Win32 apps).
 
 Per `GUIDE.md`, heavy built-in apps must stay **outside** the `omarchy-shell` Quickshell process—either mapped to native Omarchy/Arch Linux equivalents or built as standalone C++ / Qt Quick desktop apps via `omarchy-make-app`.
 

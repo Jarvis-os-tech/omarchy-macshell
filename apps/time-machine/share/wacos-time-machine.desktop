@@ -2,7 +2,7 @@
 Type=Application
 Name=Time Machine
 Comment=macOS-style read-only Btrfs and Snapper snapshot browser for Omarchy
-Exec=/home/gopi/.local/bin/wacos-time-machine
+Exec=wacos-time-machine
 Icon=wacos-time-machine
 Terminal=false
 Categories=Utility;Archiving;

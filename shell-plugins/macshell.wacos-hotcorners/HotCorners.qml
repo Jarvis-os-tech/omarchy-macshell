@@ -185,7 +185,7 @@ Item {
 
   // ---------- IPC ----------
   ShellIpc {
-    target: "gopi.wacos-hotcorners"
+    target: "macshell.wacos-hotcorners"
 
     function setEnabled(flag: string): string {
       return root.updateCornersEnabled(flag)

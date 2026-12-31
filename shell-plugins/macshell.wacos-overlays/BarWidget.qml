@@ -6,7 +6,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "gopi.wacos-overlays"
+  moduleName: "macshell.wacos-overlays"
   implicitWidth: triggerButton.implicitWidth
   implicitHeight: triggerButton.implicitHeight
 

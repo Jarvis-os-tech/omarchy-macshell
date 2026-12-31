@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "gopi.wacos-control-center",
+  "id": "macshell.wacos-control-center",
   "name": "WacOS Control Center",
   "version": "2.0.0",
-  "author": "gopi",
+  "author": "omarchy-macshell",
   "description": "macOS Sequoia/Tahoe liquid-glass Control Center with expandable Wi-Fi, Bluetooth, Focus, Display, Sound, Now Playing, Battery, Quick Utilities, and Edit Controls.",
   "kinds": [
     "bar-widget"

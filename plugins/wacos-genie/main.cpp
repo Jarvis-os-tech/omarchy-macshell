@@ -627,7 +627,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         return {};
     });
 
-    return {"wacos-genie", "Native GLSL macOS Genie window warp transformer (WacOS genio.rs port)", "gopi", "1.0"};
+    return {"wacos-genie", "Native GLSL macOS Genie window warp transformer (WacOS genio.rs port)", "omarchy-macshell", "1.0"};
 }
 
 APICALL EXPORT void PLUGIN_EXIT() {

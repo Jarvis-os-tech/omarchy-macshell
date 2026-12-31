@@ -6,7 +6,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "gopi.wacos-widgets"
+  moduleName: "macshell.wacos-widgets"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
@@ -15,7 +15,7 @@ BarWidget {
   property int previewActiveCount: 7
   property bool previewShown: true
 
-  readonly property var svc: root.service || (root.bar && root.bar.shell ? root.bar.shell.serviceFor("gopi.wacos-widgets") : null)
+  readonly property var svc: root.service || (root.bar && root.bar.shell ? root.bar.shell.serviceFor("macshell.wacos-widgets") : null)
   readonly property bool widgetsShown: root.svc ? root.svc.widgetsVisible : root.previewShown
   readonly property int activeCount: root.svc ? root.svc.activeWidgetCount : root.previewActiveCount
   readonly property string currentPreset: root.svc ? root.svc.layoutPreset : "medium"

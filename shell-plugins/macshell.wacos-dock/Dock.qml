@@ -379,7 +379,7 @@ Item {
       var workspace = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : -1
       if (!(workspace >= 1)) return
       Hyprland.dispatch("hl.dsp.window.move({ workspace = \"" + workspace + "\", " + target + " })")
-      Util.execArgv(["/home/gopi/.local/bin/wacos-genie", "restore", address])
+      Util.execArgv([Quickshell.env("HOME") + "/.local/bin/wacos-genie", "restore", address])
     }
     Hyprland.dispatch("hl.dsp.focus({ " + target + " })")
     Hyprland.dispatch("hl.dsp.window.alter_zorder({ mode = \"top\", " + target + " })")
@@ -470,7 +470,7 @@ Item {
   function openLaunchpad() {
     Quickshell.execDetached([
       "env", "-u", "MALLOC_CONF", "bash", "-lc",
-      "if omarchy-shell gopi.wacos-launchpad toggle >/dev/null 2>&1; then exit 0; fi; exec omarchy-menu apps"
+      "if omarchy-shell macshell.wacos-launchpad toggle >/dev/null 2>&1; then exit 0; fi; exec omarchy-menu apps"
     ])
   }
 
@@ -785,7 +785,7 @@ Item {
   }
 
   IpcHandler {
-    target: "gopi.wacos-dock"
+    target: "macshell.wacos-dock"
     function openStack(kind: string): void { root.ipcOpenStack(kind === "documents" ? "documents" : "downloads") }
     function toggleStack(kind: string): void { root.ipcToggleStack(kind === "documents" ? "documents" : "downloads") }
     function closePopups(): void { root.ipcClosePopups() }

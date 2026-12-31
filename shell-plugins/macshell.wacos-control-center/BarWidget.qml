@@ -14,7 +14,7 @@ import "ControlModel.js" as Model
 
 BarWidget {
   id: root
-  moduleName: "gopi.wacos-control-center"
+  moduleName: "macshell.wacos-control-center"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
@@ -587,12 +587,12 @@ BarWidget {
 
   function openLaunchpad() {
     root.close()
-    Util.execArgv(["omarchy-shell", "gopi.wacos-launchpad", "toggle"])
+    Util.execArgv(["omarchy-shell", "macshell.wacos-launchpad", "toggle"])
   }
 
   function openSpotlight() {
     root.close()
-    Util.execArgv(["omarchy-shell", "gopi.wacos-spotlight", "toggle"])
+    Util.execArgv(["omarchy-shell", "macshell.wacos-spotlight", "toggle"])
   }
 
   onPopupOpenChanged: {
@@ -740,7 +740,7 @@ BarWidget {
   }
 
   ShellIpc {
-    target: "gopi.wacos-control-center"
+    target: "macshell.wacos-control-center"
     function open(): void { root.open() }
     function close(): void { root.close() }
     function show(): void { root.open() }

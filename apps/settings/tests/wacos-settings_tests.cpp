@@ -192,7 +192,7 @@ private slots:
         QCOMPARE(wifi[0].toMap().value("ssid").toString(), QString("Home:5G"));
         QCOMPARE(wifi[1].toMap().value("security").toString(), QString("Open"));
 
-        const auto plugins = Backend::parsePluginList("ID STATE SOURCE KINDS NAME\ngopi.wacos-bar disabled third-party bar WacOS Bar\n");
+        const auto plugins = Backend::parsePluginList("ID STATE SOURCE KINDS NAME\nmacshell.wacos-bar disabled third-party bar WacOS Bar\n");
         QCOMPARE(plugins.size(), 1);
         QVERIFY(plugins[0].toMap().value("isWacos").toBool());
         QVERIFY(!plugins[0].toMap().value("enabled").toBool());

@@ -4,16 +4,22 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "gopi.wacos-launchpad"
+  moduleName: "macshell.wacos-spotlight"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
   property bool popupOpen: false
+  property string initialTab: "all"
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
 
   function open() {
-    if (panelLoader.item) panelLoader.item.open()
+    if (panelLoader.item) panelLoader.item.open(root.initialTab)
+  }
+
+  function openTab(tabName) {
+    var target = String(tabName || "all").toLowerCase()
+    if (panelLoader.item) panelLoader.item.open(target)
   }
 
   function close() {
@@ -35,7 +41,7 @@ BarWidget {
     if ("settings" in target) target.settings = root.settings
     if ("anchorItem" in target) target.anchorItem = button
     if ("hostWidget" in target) target.hostWidget = root
-    if (root.popupOpen && !target.opened) target.open()
+    if (root.popupOpen && !target.opened) target.open(root.initialTab)
   }
 
   onBarChanged: injectPanel()
@@ -43,6 +49,11 @@ BarWidget {
   onPopupOpenChanged: {
     if (popupOpen && !opened) open()
     else if (!popupOpen && opened) close()
+  }
+  onInitialTabChanged: {
+    if (opened && panelLoader.item && typeof panelLoader.item.setActiveTab === "function") {
+      panelLoader.item.setActiveTab(initialTab)
+    }
   }
 
   Translations {
@@ -62,20 +73,20 @@ BarWidget {
   }
 
   ShellIpc {
-    target: "gopi.wacos-launchpad"
+    target: "macshell.wacos-spotlight"
     function open(): void { root.open() }
     function close(): void { root.close() }
     function show(): void { root.open() }
     function hide(): void { root.close() }
     function toggle(): void { root.togglePanel() }
+    function openTab(tabName: string): void { root.openTab(tabName) }
   }
 
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    active: root.opened
-    text: "\u{F003B}"
+    text: "\u{F0349}"
     tooltipText: strings.t("tooltip")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton) {

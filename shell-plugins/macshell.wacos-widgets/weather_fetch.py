@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded HTTPS weather fetcher for gopi.wacos-widgets.
+"""Bounded HTTPS weather fetcher for macshell.wacos-widgets.
 
 Only invoked when the user explicitly enables live weather fetching.
 Uses fixed HTTPS endpoints, a 5s timeout, a 64 KiB read cap, and strict
@@ -23,7 +23,7 @@ def fetch_json(url: str) -> dict:
         raise ValueError("Only HTTPS endpoints are allowed")
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "gopi.wacos-widgets/2.0 (omarchy)"},
+        headers={"User-Agent": "macshell.wacos-widgets/2.0 (omarchy)"},
     )
     with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
         data = resp.read(MAX_BYTES + 1)

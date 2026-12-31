@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "gopi.wacos-bar",
+  "id": "macshell.wacos-bar",
   "name": "WacOS Bar",
   "version": "2.0.0",
-  "author": "gopi",
+  "author": "omarchy-macshell",
   "description": "macOS Tahoe/Sequoia liquid-glass split menu bar for Omarchy with Apple menu, active app global menus, tray drawer, status controls, and Dynamic Island clearance.",
   "kinds": [
     "bar"

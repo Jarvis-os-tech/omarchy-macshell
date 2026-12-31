@@ -10,8 +10,8 @@ import "EmojiData.js" as EmojiData
 
 Panel {
   id: root
-  moduleName: "gopi.wacos-spotlight"
-  ipcTarget: "gopi.wacos-spotlight"
+  moduleName: "macshell.wacos-spotlight"
+  ipcTarget: "macshell.wacos-spotlight"
   manageIpc: false
 
   property var anchorItem: null
@@ -618,7 +618,7 @@ Panel {
         title: strings.t("action.forcequit.title"),
         subtitle: strings.t("action.forcequit.subtitle"),
         keywords: "force quit kill close hang app process forcar",
-        argv: ["bash", "-lc", "if command -v wacos-force-quit >/dev/null 2>&1; then exec wacos-force-quit; else exec omarchy-shell shell toggle gopi.wacos-overlays; fi"]
+        argv: ["bash", "-lc", "if command -v wacos-force-quit >/dev/null 2>&1; then exec wacos-force-quit; else exec omarchy-shell shell toggle macshell.wacos-overlays; fi"]
       },
       {
         glyph: "\u{F01B4}",

@@ -87,7 +87,7 @@ Item {
   function dismiss() {
     close()
     if (root.shell && typeof root.shell.hide === "function") {
-      root.shell.hide((root.manifest && root.manifest.id) || "gopi.wacos-overlays")
+      root.shell.hide((root.manifest && root.manifest.id) || "macshell.wacos-overlays")
     }
   }
 
@@ -167,7 +167,7 @@ Item {
     shown: root.overlayShown
     shownLayer: WlrLayer.Overlay
     shownKeyboardFocus: WlrKeyboardFocus.Exclusive
-    WlrLayershell.namespace: "gopi-wacos-overlays"
+    WlrLayershell.namespace: "macshell-wacos-overlays"
 
     // Translucent tinted backdrop scrim
     Rectangle {

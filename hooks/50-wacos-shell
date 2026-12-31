@@ -30,7 +30,7 @@ if [[ -r $selection ]]; then
 fi
 
 is_mac_theme=0
-if [[ $current_theme == "macshell" || $current_theme == "macshell-light" ]]; then
+if [[ $current_theme == "macshell" || $current_theme == "macshell-light" || -f "$state_dir/standalone" ]]; then
   is_mac_theme=1
 fi
 
@@ -205,7 +205,13 @@ end
 -- Applied by wrapping default.hypr.workspace-modes.apply() because toggles/hypr/*.lua
 -- loads right before workspace-layouts.lua calls workspace_modes.apply().
 local function apply_macshell_hyprbars()
-  hl.plugin.load("/home/gopi/Projects/omarchy-shell/plugins/wacos-genie/wacos-genie-v2.so")
+  local home = os.getenv("HOME") or ""
+  local genie_so = home .. "/.local/lib/wacos-genie/wacos-genie.so"
+  local f_genie = io.open(genie_so, "r")
+  if f_genie then
+    f_genie:close()
+    hl.plugin.load(genie_so)
+  end
   if not (hl.plugin and hl.plugin.hyprbars) then
     return
   end
@@ -248,7 +254,7 @@ local function apply_macshell_hyprbars()
       bg = "rgb(febc2e)",
       fg = "rgb(664400)",
       icon = "",
-      action = "/home/gopi/.local/bin/wacos-genie minimize %WINDOW%",
+      action = (os.getenv("HOME") or "") .. "/.local/bin/wacos-genie minimize %WINDOW%",
     },
     {
       bg = "rgb(28c840)",
@@ -284,18 +290,18 @@ if wm and type(wm.apply) == "function" then
 end
 
 -- MacShell-only macOS shortcuts.
-o.bind("ALT + SPACE", "WacOS Spotlight", "omarchy-shell gopi.wacos-spotlight toggle")
-o.bind("SUPER + F4", "WacOS Launchpad", "omarchy-shell gopi.wacos-launchpad toggle")
-o.bind("SUPER + ALT + C", "WacOS Control Center", "omarchy-shell gopi.wacos-control-center toggle")
+o.bind("ALT + SPACE", "WacOS Spotlight", "omarchy-shell macshell.wacos-spotlight toggle")
+o.bind("SUPER + F4", "WacOS Launchpad", "omarchy-shell macshell.wacos-launchpad toggle")
+o.bind("SUPER + ALT + C", "WacOS Control Center", "omarchy-shell macshell.wacos-control-center toggle")
 o.bind("SUPER + F3", "WacOS Mission Control", "omarchy-shell wacos-overlays missionControl")
 o.bind("SUPER + SHIFT + F3", "WacOS Spaces", "omarchy-shell wacos-overlays spaces")
 o.bind("ALT + ESCAPE", "WacOS App Switcher", "omarchy-shell wacos-overlays appSwitcher")
 o.bind("SUPER + ALT + N", "WacOS Notification Center", "omarchy-shell wacos-overlays notifications")
 o.bind("SUPER + ALT + P", "WacOS Power Dialog", "omarchy-shell wacos-overlays power")
 o.bind("SUPER + ALT + A", "WacOS Assistant", "omarchy-shell wacos-overlays assistant")
-o.bind("SUPER + ALT + W", "WacOS Desktop Widgets Gallery", "omarchy-shell gopi.wacos-widgets toggleGallery")
-o.bind("CTRL + ALT + ESCAPE", "WacOS Force Quit", "sh -c 'if command -v wacos-force-quit >/dev/null 2>&1; then exec wacos-force-quit; elif [ -x /home/gopi/Projects/omarchy-shell/apps/force-quit/build/wacos-force-quit ]; then exec /home/gopi/Projects/omarchy-shell/apps/force-quit/build/wacos-force-quit; else exec omarchy-taskbar; fi'")
-o.bind("SUPER + ALT + E", "WacOS System Settings", "sh -c 'if command -v wacos-settings >/dev/null 2>&1; then exec wacos-settings; elif [ -x /home/gopi/Projects/omarchy-shell/apps/settings/build/wacos-settings ]; then exec /home/gopi/Projects/omarchy-shell/apps/settings/build/wacos-settings; else exec omarchy-menu; fi'")
+o.bind("SUPER + ALT + W", "WacOS Desktop Widgets Gallery", "omarchy-shell macshell.wacos-widgets toggleGallery")
+o.bind("CTRL + ALT + ESCAPE", "WacOS Force Quit", "sh -c 'if command -v wacos-force-quit >/dev/null 2>&1; then exec wacos-force-quit; else exec omarchy-taskbar; fi'")
+o.bind("SUPER + ALT + E", "WacOS System Settings", "sh -c 'if command -v wacos-settings >/dev/null 2>&1; then exec wacos-settings; else exec omarchy-menu; fi'")
 
 -- MacShell-only 3-finger swipe-up gesture for Mission Control.
 hl.gesture({ fingers = 3, direction = "up", action = "unset" })
@@ -364,15 +370,15 @@ def is_macshell_cfg(cfg):
     if not isinstance(cfg, dict):
         return False
     bar = cfg.get("bar")
-    if isinstance(bar, dict) and bar.get("id") == "gopi.wacos-bar":
+    if isinstance(bar, dict) and bar.get("id") == "macshell.wacos-bar":
         return True
     dock = cfg.get("dock")
-    if isinstance(dock, dict) and dock.get("id") == "gopi.wacos-dock":
+    if isinstance(dock, dict) and dock.get("id") == "macshell.wacos-dock":
         return True
     for p in cfg.get("plugins", []):
         if isinstance(p, dict):
             pid = str(p.get("id", ""))
-            if pid.startswith("gopi.wacos-") or pid == "gopi.lock":
+            if pid.startswith("macshell.wacos-") or pid == "macshell.lock":
                 return True
     return False
 

@@ -482,7 +482,7 @@ Item {
 
   // ---------- IPC ----------
   ShellIpc {
-    target: "gopi.wacos-widgets"
+    target: "macshell.wacos-widgets"
     function toggle(): string {
       root.setWidgetsVisible(!root.widgetsVisible)
       return root.widgetsVisible ? "shown" : "hidden"

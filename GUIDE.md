@@ -181,10 +181,10 @@ Minimal `manifest.json` for a bar widget:
 ```json
 {
   "schemaVersion": 1,
-  "id": "gopi.control-center",
+  "id": "macshell.control-center",
   "name": "Control Center",
   "version": "1.0.0",
-  "author": "gopi",
+  "author": "omarchy-macshell",
   "description": "Quick toggles and system controls in a glass popup",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
@@ -207,7 +207,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "gopi.control-center"
+  moduleName: "macshell.control-center"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 

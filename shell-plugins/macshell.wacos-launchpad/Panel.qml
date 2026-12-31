@@ -15,8 +15,8 @@ import "LaunchpadModel.js" as Model
 // Exclusive focus priming followed by OnDemand, matching KeyboardPanel.qml.
 Panel {
   id: root
-  moduleName: "gopi.wacos-launchpad"
-  ipcTarget: "gopi.wacos-launchpad"
+  moduleName: "macshell.wacos-launchpad"
+  ipcTarget: "macshell.wacos-launchpad"
   manageIpc: false
 
   property var anchorItem: null
