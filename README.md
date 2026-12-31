@@ -1,40 +1,25 @@
-# MacShell — WacOS-Inspired macOS Shell for Omarchy
+# MacShell — macOS Liquid Glass Shell for Omarchy
 
-A unified, theme-isolated macOS Tahoe / Sequoia Liquid Glass shell experience for **Omarchy** (Arch Linux + Hyprland + Quickshell). All customizations live in user-owned locations (`~/.config/omarchy/` and `~/.local/bin/`) and activate cleanly only when the `Macshell` theme is selected.
+A complete macOS Tahoe / Sequoia Liquid Glass desktop shell for **Omarchy** (Arch Linux + Hyprland + Quickshell). All files live in user-owned locations (`~/.config/omarchy/`, `~/.local/bin/`, `~/.local/lib/`) so updates to Omarchy never wipe your setup.
 
-Inspired by [WacOS](https://github.com/smartworldarafath/WacOS) (Windows 11 native Rust macOS shell), redesigned natively for Wayland/Hyprland/Quickshell.
+Inspired by [WacOS](https://github.com/smartworldarafath/WacOS) (Windows 11 native Rust macOS shell), redesigned natively for Wayland, Hyprland, and Quickshell.
 
-## Repository Structure
+## Features
 
-```text
-.
-├── install.sh                 # Installer (--with-apps, --with-genie, --all)
-├── theme/macshell/            # colors.toml, shell.toml, backgrounds/, icons/
-├── shell-plugins/             # Quickshell plugins for omarchy-shell
-│   ├── macshell.wacos-bar/        # Liquid-glass split menu bar + workspaces + global menus
-│   ├── macshell.wacos-dock/       # Dock with magnification, auto-hide, stacks, Trash, Genie
-│   ├── macshell.wacos-control-center/  # Wi-Fi, BT, DND, Animations, Display, Sound, MPRIS
-│   ├── macshell.wacos-spotlight/  # App search, quick actions, = calculator, fd file search
-│   ├── macshell.wacos-launchpad/  # Paginated 5x3 app launcher grid
-│   ├── macshell.wacos-widgets/    # Desktop Clock, Calendar, Quick Launch, Pulse, Notes
-│   ├── macshell.wacos-overlays/   # Mission Control, Spaces, App Switcher, Power, Notifications
-│   └── macshell.wacos-hotcorners/ # Screen corner triggers
-├── hooks/50-wacos-shell       # Theme-set & post-boot hook (activates/restores cleanly)
-├── bin/wacos-genie            # Socket CLI for the native Hyprland Genie plugin
-├── plugins/wacos-genie/       # C++23 / GLES3 Hyprland Genie shader plugin (WIP)
-├── apps/                      # Standalone C++ / Qt Quick companion apps
-│   ├── calendar/
-│   ├── force-quit/
-│   ├── photo-booth/
-│   ├── settings/
-│   └── time-machine/
-├── GUIDE.md                   # Windows-shell → Omarchy conversion blueprint
-└── WacOS-APPS.md              # Mapping of all 29 WacOS apps to Omarchy equivalents
-```
+- **Standalone full shell by default** — stays active across any Omarchy color theme (`--theme-only` keeps it scoped to the `Macshell` theme).
+- **Split Liquid Glass menu bar (`macshell.wacos-bar`)** — Omarchy OS menu, active app menus, workspace indicators, tray drawer, and status controls.
+- **macOS-style Dock (`macshell.wacos-dock`)** — parabolic magnification wave, `first-app` / `hidden` / `always` auto-hide, Downloads & Documents stacks (grid/fan), Trash can, and Genie minimize/restore integration.
+- **Control Center (`macshell.wacos-control-center`)** — Wi-Fi, Bluetooth, DND, Animations, Display brightness, Sound volume, and native MPRIS media controls.
+- **Spotlight (`macshell.wacos-spotlight`)** — instant app search, quick actions, `=` calculator, and debounced `fd` file search.
+- **Launchpad (`macshell.wacos-launchpad`)** — paginated 5×3 app grid with live filtering and keyboard paging.
+- **Desktop Widgets (`macshell.wacos-widgets`)** — Clock, Calendar, Quick Launch, System Pulse (battery/memory), and persistent Quick Notes.
+- **Overlays & Hot Corners** — Mission Control, Spaces, App Switcher, Notification Center, Power dialog, and corner triggers.
+- **Compositor Glass & Traffic Lights** — Hyprland squircle rounding, frosted blur, drop shadows, smooth macOS curves, and left-aligned `#ff5f57` / `#febc2e` / `#28c840` `hyprbars` buttons.
+- **5 Standalone Qt Quick Apps** — `calendar`, `force-quit`, `photo-booth`, `settings`, and `time-machine`.
 
 ## Quick Install
 
-`./install.sh` sets up **MacShell as a complete desktop shell** immediately — it installs the plugins, theme, Hyprland glass/blur/traffic-lights config, and hooks, marks standalone mode so the shell stays active across all Omarchy themes, applies `Macshell`, and restarts `omarchy-shell`:
+`./install.sh` sets up **MacShell as your complete desktop shell** immediately — it checks recommended tools, installs all plugins, theme, Hyprland glass/traffic-lights config, hooks, and CLI helper, enables standalone mode, applies `Macshell`, and restarts `omarchy-shell`:
 
 ```bash
 git clone https://github.com/Jarvis-os-tech/omarchy-macshell.git
@@ -47,7 +32,7 @@ chmod +x install.sh uninstall.sh
 Optional flags:
 - `--no-theme` — keep your current Omarchy color theme while enabling the full MacShell layout
 - `--theme-only` — activate MacShell only when the `Macshell` theme is selected
-- `--with-apps` — build and install `calendar`, `force-quit`, `photo-booth`, `settings`, and `time-machine`
+- `--with-apps` — build and install the 5 standalone Qt Quick companion apps
 - `--with-genie` — build and install the experimental C++/GLES3 Hyprland Genie plugin to `~/.local/lib/wacos-genie/`
 
 ### Uninstall
@@ -56,16 +41,62 @@ Optional flags:
 ./uninstall.sh
 ```
 
-Removes standalone mode, restores your previous `shell.json` and Hyprland config, deletes the `macshell.wacos-*` plugins/hooks/theme, and restarts `omarchy-shell`.
+Removes standalone mode, restores your previous `shell.json` and Hyprland config, deletes the `macshell.wacos-*` (and any legacy `gopi.wacos-*`) plugins, hooks, theme, and CLI helper, and restarts `omarchy-shell`.
+
+## Default Shortcuts (MacShell Active)
+
+| Shortcut | Action |
+| :--- | :--- |
+| `ALT + SPACE` | Spotlight |
+| `SUPER + F4` | Launchpad |
+| `SUPER + ALT + C` | Control Center |
+| `SUPER + F3` / 3-finger swipe up | Mission Control |
+| `SUPER + SHIFT + F3` | Spaces |
+| `ALT + ESCAPE` | App Switcher |
+| `SUPER + ALT + N` | Notification Center |
+| `SUPER + ALT + P` | Power Dialog |
+| `SUPER + ALT + A` | Assistant |
+| `SUPER + ALT + W` | Desktop Widgets Gallery |
+| `CTRL + ALT + ESCAPE` | Force Quit (`wacos-force-quit` or `omarchy-taskbar`) |
+| `SUPER + ALT + E` | System Settings (`wacos-settings` or `omarchy-menu`) |
+
+## Repository Structure
+
+```text
+.
+├── install.sh                 # Full shell installer (--with-apps, --with-genie, --all, --theme-only, --no-theme)
+├── uninstall.sh               # Cleanly reverts to stock Omarchy
+├── theme/macshell/            # colors.toml, shell.toml, backgrounds/, icons/
+├── shell-plugins/             # Quickshell plugins for omarchy-shell (macshell.wacos-*)
+│   ├── macshell.wacos-bar/
+│   ├── macshell.wacos-dock/
+│   ├── macshell.wacos-control-center/
+│   ├── macshell.wacos-spotlight/
+│   ├── macshell.wacos-launchpad/
+│   ├── macshell.wacos-widgets/
+│   ├── macshell.wacos-overlays/
+│   └── macshell.wacos-hotcorners/
+├── hooks/50-wacos-shell       # Theme-set & post-boot hook (standalone or theme-only)
+├── bin/wacos-genie            # Socket CLI for the native Hyprland Genie plugin
+├── plugins/wacos-genie/       # C++23 / GLES3 Hyprland Genie shader plugin (WIP)
+├── apps/                      # Standalone C++ / Qt Quick companion apps
+│   ├── calendar/
+│   ├── force-quit/
+│   ├── photo-booth/
+│   ├── settings/
+│   └── time-machine/
+├── GUIDE.md                   # Windows-shell → Omarchy conversion blueprint
+└── WacOS-APPS.md              # Mapping of all 29 WacOS apps to Omarchy equivalents
+```
+
+## Requirements
+
+- **Core:** Omarchy (Arch Linux + Hyprland + Quickshell)
+- **Recommended tools:** `fd`, `grim`, `gio`, `brightnessctl`, `wpctl`, `nmcli`, `bluetoothctl`, `python3`
+- **Building `apps/`:** `cmake`, Qt 6 Quick, C++ compiler
+- **Building `plugins/wacos-genie/`:** `g++`, `make`, `hyprland` headers, `libGLESv2`
 
 ## Known Status / Caveats
 
 - **Native Genie plugin (`plugins/wacos-genie/`):** Experimental C++23 / OpenGL ES 3.0 `IWindowTransformer` plugin built against Hyprland `0.57.2`. Mid-frame texture sampling is still under debugging; Hyprland C++ plugins must be rebuilt after major Hyprland upgrades.
-- **Window titlebars:** `hyprbars` traffic lights (`#ff5f57` / `#febc2e` / `#28c840`) render on tiled and floating windows via `zz-macshell-glass.lua`. Standalone Electron apps that draw their own header (e.g., Antigravity) will show both bars unless excluded with `hyprbars:no_bar`.
-
-## Requirements
-
-- Omarchy (Arch Linux + Hyprland + Quickshell)
-- Optional: `fd`, `grim`, `gio`, `brightnessctl`, `wpctl`, `nmcli`, `bluetoothctl`
-- For building `apps/`: `cmake`, Qt 6 Quick, C++ compiler
-- For building `plugins/wacos-genie/`: `g++`, `make`, `hyprland` headers, `libGLESv2`
+- **Window titlebars:** `hyprbars` traffic lights render on tiled and floating windows via `zz-macshell-glass.lua`. Standalone Electron apps that draw their own header (e.g., Antigravity) will show both bars unless excluded with `hyprbars:no_bar`.
