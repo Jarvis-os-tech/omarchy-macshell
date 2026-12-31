@@ -1,0 +1,18 @@
+{
+  "plugin.name": "WacOS Hot Corners",
+  "plugin.description": "Trigger macOS-style desktop actions by dwelling in any screen corner.",
+  "corner.topLeft": "Top Left",
+  "corner.topRight": "Top Right",
+  "corner.bottomLeft": "Bottom Left",
+  "corner.bottomRight": "Bottom Right",
+  "action.mission-control": "Mission Control",
+  "action.notifications": "Notification Center",
+  "action.launchpad": "Launchpad",
+  "action.widgets-gallery": "Widgets Gallery",
+  "action.spotlight": "Spotlight",
+  "action.control-center": "Control Center",
+  "action.spaces": "Spaces",
+  "action.app-switcher": "App Switcher",
+  "action.lock": "Lock Screen",
+  "action.none": "None"
+}

@@ -1,0 +1,137 @@
+# MacShell (macOS Tahoe / Sequoia Liquid Glass) shell surface overrides.
+# Derived from WacOS vidro.rs, liquid.rs, and backdrop.rs:
+#   - Clear dark glass tile fill: white @ ~0.10 alpha
+#   - Specular hairline rim: white @ 0.22-0.28 alpha (clear) / 0.16 alpha (idle)
+#   - Liquid clear panel tint: softened alpha so Hyprland blur & vibrancy shine through
+
+[bar]
+background       = "#101424"
+background-alpha = 0.42
+text             = "#eef2ff"
+active           = "#5ac8fa"
+scale-with-font  = true
+size-horizontal  = 30
+size-vertical    = 32
+
+[hyprland]
+active-border            = "rgba(eef2ff3d)"
+active-border-foreground = "rgba(eef2ff3d)"
+
+[controls]
+normal-color        = "#eef2ff"
+normal-fill-alpha   = 0.06
+normal-border       = "#eef2ff"
+normal-border-width = 1
+normal-border-alpha = 0.16
+
+hover-cursor-color        = "#eef2ff"
+hover-cursor-fill-alpha   = 0.12
+hover-cursor-border       = "#eef2ff"
+hover-cursor-border-width = 1
+hover-cursor-border-alpha = 0.26
+
+focus-color        = "#5ac8fa"
+focus-fill-alpha   = 0.14
+focus-border       = "#5ac8fa"
+focus-border-width = 1
+focus-border-alpha = 0.42
+
+selected-color        = "#5ac8fa"
+selected-fill-alpha   = 0.22
+selected-border       = "#5ac8fa"
+selected-border-width = 0
+selected-border-alpha = 1.0
+
+pressed-fill-alpha   = 0.28
+selection-fill-alpha = 0.36
+
+[spacing]
+scale = 1.0
+scale-with-font = true
+
+[font]
+base-size = 12
+
+[popups]
+background       = "#101424"
+background-alpha = 0.62
+text             = "#eef2ff"
+border           = "#eef2ff"
+border-alpha     = 0.24
+border-width     = 1
+
+[tooltip]
+background       = "#101424"
+background-alpha = 0.78
+text             = "#eef2ff"
+border           = "#eef2ff"
+border-alpha     = 0.24
+
+[notifications]
+background       = "#101424"
+background-alpha = 0.68
+text             = "#eef2ff"
+border           = "#eef2ff"
+border-alpha     = 0.24
+border-width     = 1
+countdown        = "#5ac8fa"
+
+[launcher]
+background                = "#101424"
+background-alpha          = 0.66
+text                      = "#eef2ff"
+border                    = "#eef2ff"
+border-alpha              = 0.26
+scrim                     = "#070912"
+scrim-alpha               = 0.36
+selected-background       = "#eef2ff"
+selected-background-alpha = 0.12
+selected-text             = "#5ac8fa"
+selected-border           = "#eef2ff"
+selected-border-alpha     = 0.28
+
+[menu]
+background                = "#101424"
+background-alpha          = 0.68
+text                      = "#eef2ff"
+border                    = "#eef2ff"
+border-alpha              = 0.24
+scrim                     = "#070912"
+scrim-alpha               = 0.32
+selected-background       = "#eef2ff"
+selected-background-alpha = 0.12
+selected-text             = "#5ac8fa"
+selected-border           = "#eef2ff"
+selected-border-alpha     = 0.28
+
+[polkit]
+background       = "#101424"
+background-alpha = 0.72
+text             = "#eef2ff"
+text-error       = "#ff5f57"
+border           = "#eef2ff"
+border-error     = "#ff5f57"
+border-alpha     = 0.28
+scrim            = "#070912"
+scrim-alpha      = 0.44
+accent           = "#5ac8fa"
+
+[lock]
+background       = "#101424"
+background-alpha = 0.48
+text             = "#eef2ff"
+placeholder      = "#96a2c4"
+text-error       = "#ff5f57"
+border           = "#eef2ff"
+border-active    = "#5ac8fa"
+border-error     = "#ff5f57"
+border-alpha     = 0.30
+selection        = "#5ac8fa"
+selection-alpha  = 0.42
+
+[image-picker]
+text                    = "#eef2ff"
+selected-border         = "#5ac8fa"
+selected-border-alpha   = 0.90
+unselected-border       = "#eef2ff"
+unselected-border-alpha = 0.24

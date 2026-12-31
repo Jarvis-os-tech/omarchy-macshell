@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-launchpad",
+  "name": "WacOS Launchpad",
+  "version": "1.1.0",
+  "author": "gopi",
+  "description": "macOS-style full-screen liquid-glass Launchpad app grid with category pills, instant search, keyboard navigation, and Dock pin/info mode",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WacOS Launchpad",
+    "description": "Full-screen paginated liquid-glass application grid",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

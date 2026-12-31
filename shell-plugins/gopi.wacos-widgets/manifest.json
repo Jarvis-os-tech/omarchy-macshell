@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-widgets",
+  "name": "WacOS Desktop Widgets",
+  "version": "2.0.0",
+  "author": "gopi",
+  "description": "macOS Sonoma/Sequoia/Tahoe translucent liquid-glass desktop widgets (Clock, Calendar, Weather, Battery & System Rings, Now Playing, Quick Note, Reminders) with a Widget Gallery and Edit Mode. Optional live weather fetching uses HTTPS (wttr.in / open-meteo.com) only when Weather Live Fetch is enabled.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Widgets.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WacOS Widgets",
+    "description": "Toggle macOS liquid-glass desktop widgets and open the Widget Gallery",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

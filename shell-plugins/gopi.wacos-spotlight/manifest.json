@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-spotlight",
+  "name": "WacOS Spotlight",
+  "version": "1.1.0",
+  "author": "gopi",
+  "description": "macOS Tahoe-style Spotlight search overlay with apps, files, safe calculator and conversions, system actions, clipboard history, emoji picker, and web search.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WacOS Spotlight",
+    "description": "Spotlight search overlay for apps, files, calculator, actions, clipboard, and emoji",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

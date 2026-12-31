@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=System Settings
+Comment=Complete macOS-style System Settings for Omarchy (Appearance, Displays, Sound, Network, Bluetooth, Power & Idle, Keyboard, Desktop & Plugins, Default Apps, Privacy, Updates, Hooks, About)
+Exec=/home/gopi/.local/bin/wacos-settings
+Icon=wacos-settings
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=settings;preferences;theme;display;sound;wifi;bluetooth;battery;idle;dock;plugins;updates;hooks;omarchy;
+StartupWMClass=wacos-settings

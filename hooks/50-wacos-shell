@@ -1,0 +1,506 @@
+#!/bin/bash
+set -eu
+
+exec 9>"${XDG_RUNTIME_DIR:?}/wacos-theme.lock"
+flock 9
+
+selection="$HOME/.local/state/omarchy/current/theme.name"
+state_dir="$HOME/.local/state/wacos-shell"
+base_json="$state_dir/shell-base.json"
+mac_json="$state_dir/shell-macshell.json"
+desk_base_json="$state_dir/desktop-base.json"
+active_file="$state_dir/active"
+shell_json="$HOME/.config/omarchy/shell.json"
+glass_toggle="$HOME/.local/state/omarchy/toggles/hypr/zz-macshell-glass.lua"
+
+MAC_CURSOR="WhiteSur-cursors"
+MAC_CURSOR_SIZE="24"
+MAC_ICON_DARK="WhiteSur-dark"
+MAC_ICON_LIGHT="WhiteSur-light"
+MAC_FONT="Inter 11"
+
+mkdir -p "$state_dir"
+
+# Never run the competing standalone wacos-shell.service ShellRoot daemon.
+systemctl --user stop wacos-shell.service 2>/dev/null || true
+
+current_theme=""
+if [[ -r $selection ]]; then
+  current_theme=$(<"$selection")
+fi
+
+is_mac_theme=0
+if [[ $current_theme == "macshell" || $current_theme == "macshell-light" ]]; then
+  is_mac_theme=1
+fi
+
+# Clean up any legacy toggle filename.
+rm -f "$HOME/.local/state/omarchy/toggles/hypr/macshell-glass.lua"
+
+hypr_changed=0
+if (( is_mac_theme )); then
+  mkdir -p "$(dirname "$glass_toggle")"
+  tmp_lua=$(mktemp "$(dirname "$glass_toggle")/.zz-macshell-glass.lua.XXXXXX")
+
+  if [[ $current_theme == "macshell-light" ]]; then
+    cat >"$tmp_lua" <<'LUA'
+-- MacShell Light (WacOS Tahoe Light Liquid Glass) theme-isolated Hyprland overrides.
+-- Managed by 50-wacos-shell: active ONLY when theme.name == "macshell-light".
+
+local MAC_BAR_BG = "rgba(f3f6fcd8)"
+local MAC_BAR_FG = "rgb(141c2e)"
+
+hl.config({
+  general = {
+    gaps_in = 6,
+    gaps_out = 8,
+    border_size = 1,
+    col = {
+      active_border = "rgba(141c2e28)",
+      inactive_border = "rgba(141c2e14)",
+    },
+  },
+
+  decoration = {
+    rounding = 16,
+    rounding_power = 4,
+    active_opacity = 0.97,
+    inactive_opacity = 0.92,
+    dim_inactive = true,
+    dim_strength = 0.05,
+
+    shadow = {
+      enabled = true,
+      range = 28,
+      render_power = 3,
+      color = "rgba(141c2e38)",
+      offset = { 0, 8 },
+    },
+
+    blur = {
+      enabled = true,
+      size = 8,
+      passes = 3,
+      new_optimizations = true,
+      xray = false,
+      contrast = 1.02,
+      brightness = 1.0,
+      noise = 0.012,
+      vibrancy = 0.25,
+      vibrancy_darkness = 0.10,
+      popups = true,
+    },
+  },
+
+  input = {
+    touchpad = {
+      natural_scroll = true,
+      clickfinger_behavior = true,
+    },
+  },
+
+  animations = {
+    enabled = true,
+  },
+})
+LUA
+  else
+    cat >"$tmp_lua" <<'LUA'
+-- MacShell (WacOS Liquid Glass) theme-isolated Hyprland overrides.
+-- Managed by 50-wacos-shell: active ONLY when theme.name == "macshell".
+
+local MAC_BAR_BG = "rgba(1b2238d0)"
+local MAC_BAR_FG = "rgb(eef2ff)"
+
+hl.config({
+  general = {
+    gaps_in = 6,
+    gaps_out = 8,
+    border_size = 1,
+    col = {
+      active_border = "rgba(ffffff48)",
+      inactive_border = "rgba(ffffff1a)",
+    },
+  },
+
+  decoration = {
+    rounding = 16,
+    rounding_power = 4,
+    active_opacity = 0.96,
+    inactive_opacity = 0.90,
+    dim_inactive = true,
+    dim_strength = 0.08,
+
+    shadow = {
+      enabled = true,
+      range = 28,
+      render_power = 3,
+      color = "rgba(00000058)",
+      offset = { 0, 8 },
+    },
+
+    blur = {
+      enabled = true,
+      size = 8,
+      passes = 3,
+      new_optimizations = true,
+      xray = false,
+      contrast = 1.05,
+      brightness = 0.85,
+      noise = 0.015,
+      vibrancy = 0.40,
+      vibrancy_darkness = 0.35,
+      popups = true,
+    },
+  },
+
+  input = {
+    touchpad = {
+      natural_scroll = true,
+      clickfinger_behavior = true,
+    },
+  },
+
+  animations = {
+    enabled = true,
+  },
+})
+LUA
+  fi
+
+  cat >>"$tmp_lua" <<'LUA'
+
+-- Smooth non-bouncy macOS-style bezier curves.
+hl.curve("macEaseOut", { type = "bezier", points = { { 0.16, 1.0 }, { 0.30, 1.0 } } })
+hl.curve("macExit", { type = "bezier", points = { { 0.32, 0.0 }, { 0.67, 0.0 } } })
+
+hl.animation({ leaf = "border", enabled = true, speed = 2.6, bezier = "macEaseOut" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2.8, bezier = "macEaseOut" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2.8, bezier = "macEaseOut", style = "popin 88%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.6, bezier = "macExit", style = "popin 90%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 2.6, bezier = "macEaseOut" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 2.2, bezier = "macEaseOut", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.4, bezier = "macExit", style = "fade" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.8, bezier = "macEaseOut" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.3, bezier = "macExit" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.8, bezier = "macEaseOut", style = "slide" })
+
+-- Frosted glass backdrop blur for WacOS and Omarchy shell surfaces.
+for _, ns in ipairs({
+  "^omarchy-bar$",
+  "^omarchy-dock$",
+  "^omarchy-keyboard-panel$",
+  "^wacos-dock$",
+  "^wacos-widgets$",
+  "^wacos-overlays$",
+}) do
+  hl.layer_rule({
+    match = { namespace = ns },
+    blur = true,
+    ignore_alpha = 0.25,
+  })
+end
+
+-- macOS left-aligned traffic-light titlebars via hyprbars.
+-- Applied by wrapping default.hypr.workspace-modes.apply() because toggles/hypr/*.lua
+-- loads right before workspace-layouts.lua calls workspace_modes.apply().
+local function apply_macshell_hyprbars()
+  hl.plugin.load("/home/gopi/Projects/omarchy-shell/plugins/wacos-genie/wacos-genie-v2.so")
+  if not (hl.plugin and hl.plugin.hyprbars) then
+    return
+  end
+
+  local win = [[window = "address:%WINDOW%"]]
+  hl.config({
+    plugin = {
+      hyprbars = {
+        enabled = true,
+        workspace_tag = "",
+        bar_height = 24,
+        bar_color = MAC_BAR_BG,
+        col = { text = MAC_BAR_FG },
+        bar_text_font = "Inter",
+        bar_text_size = 12,
+        bar_text_weight = "semibold",
+        bar_text_align = "center",
+        bar_title_enabled = true,
+        bar_buttons_alignment = "left",
+        bar_part_of_window = true,
+        bar_precedence_over_border = true,
+        bar_padding = 10,
+        bar_button_padding = 6,
+        button_rounding = 6,
+        icon_on_hover = true,
+        on_double_click = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\", " .. win .. " })'",
+      },
+    },
+  })
+
+  -- Left-aligned macOS traffic lights (first added sits leftmost).
+  for _, btn in ipairs({
+    {
+      bg = "rgb(ff5f57)",
+      fg = "rgb(4d0000)",
+      icon = "",
+      action = "hyprctl dispatch 'hl.dsp.window.close({ " .. win .. " })'",
+    },
+    {
+      bg = "rgb(febc2e)",
+      fg = "rgb(664400)",
+      icon = "",
+      action = "/home/gopi/.local/bin/wacos-genie minimize %WINDOW%",
+    },
+    {
+      bg = "rgb(28c840)",
+      fg = "rgb(004d0a)",
+      icon = "",
+      action = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\", " .. win .. " })'",
+    },
+  }) do
+    hl.plugin.hyprbars.add_button({
+      bg_color = btn.bg,
+      fg_color = btn.fg,
+      size = 12,
+      icon = btn.icon,
+      action = btn.action,
+    })
+  end
+end
+
+local wm = require("default.hypr.workspace-modes")
+if wm and type(wm.apply) == "function" then
+  local orig_apply = wm.apply
+  wm.apply = function(...)
+    local real_add = hl.plugin and hl.plugin.hyprbars and hl.plugin.hyprbars.add_button or nil
+    if real_add then
+      hl.plugin.hyprbars.add_button = function() end
+    end
+    orig_apply(...)
+    if real_add then
+      hl.plugin.hyprbars.add_button = real_add
+    end
+    apply_macshell_hyprbars()
+  end
+end
+
+-- MacShell-only macOS shortcuts.
+o.bind("ALT + SPACE", "WacOS Spotlight", "omarchy-shell gopi.wacos-spotlight toggle")
+o.bind("SUPER + F4", "WacOS Launchpad", "omarchy-shell gopi.wacos-launchpad toggle")
+o.bind("SUPER + ALT + C", "WacOS Control Center", "omarchy-shell gopi.wacos-control-center toggle")
+o.bind("SUPER + F3", "WacOS Mission Control", "omarchy-shell wacos-overlays missionControl")
+o.bind("SUPER + SHIFT + F3", "WacOS Spaces", "omarchy-shell wacos-overlays spaces")
+o.bind("ALT + ESCAPE", "WacOS App Switcher", "omarchy-shell wacos-overlays appSwitcher")
+o.bind("SUPER + ALT + N", "WacOS Notification Center", "omarchy-shell wacos-overlays notifications")
+o.bind("SUPER + ALT + P", "WacOS Power Dialog", "omarchy-shell wacos-overlays power")
+o.bind("SUPER + ALT + A", "WacOS Assistant", "omarchy-shell wacos-overlays assistant")
+o.bind("SUPER + ALT + W", "WacOS Desktop Widgets Gallery", "omarchy-shell gopi.wacos-widgets toggleGallery")
+o.bind("CTRL + ALT + ESCAPE", "WacOS Force Quit", "sh -c 'if command -v wacos-force-quit >/dev/null 2>&1; then exec wacos-force-quit; elif [ -x /home/gopi/Projects/omarchy-shell/apps/force-quit/build/wacos-force-quit ]; then exec /home/gopi/Projects/omarchy-shell/apps/force-quit/build/wacos-force-quit; else exec omarchy-taskbar; fi'")
+o.bind("SUPER + ALT + E", "WacOS System Settings", "sh -c 'if command -v wacos-settings >/dev/null 2>&1; then exec wacos-settings; elif [ -x /home/gopi/Projects/omarchy-shell/apps/settings/build/wacos-settings ]; then exec /home/gopi/Projects/omarchy-shell/apps/settings/build/wacos-settings; else exec omarchy-menu; fi'")
+
+-- MacShell-only 3-finger swipe-up gesture for Mission Control.
+hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+hl.gesture({
+  fingers = 3,
+  direction = "up",
+  action = function()
+    hl.dispatch(hl.dsp.exec_cmd("omarchy-shell wacos-overlays missionControl"))
+  end,
+})
+LUA
+
+  if [[ -f $glass_toggle ]] && cmp -s "$tmp_lua" "$glass_toggle"; then
+    rm -f "$tmp_lua"
+  else
+    mv "$tmp_lua" "$glass_toggle"
+    hypr_changed=1
+  fi
+else
+  if [[ -e $glass_toggle ]]; then
+    rm -f "$glass_toggle"
+    hypr_changed=1
+  fi
+fi
+
+shell_changed=0
+if [[ -f $shell_json ]]; then
+  res=$(python3 - "$current_theme" "$shell_json" "$base_json" "$mac_json" "$active_file" "$desk_base_json" "$MAC_CURSOR" "$MAC_CURSOR_SIZE" "$MAC_ICON_DARK" "$MAC_ICON_LIGHT" "$MAC_FONT" <<'PY'
+import json, os, shutil, subprocess, sys, tempfile
+
+(
+    target,
+    shell_path,
+    base_path,
+    mac_path,
+    active_path,
+    desk_base_path,
+    mac_cursor,
+    mac_cursor_size,
+    mac_icon_dark,
+    mac_icon_light,
+    mac_font,
+) = sys.argv[1:12]
+
+is_mac = target in ("macshell", "macshell-light")
+
+def load_json(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def write_atomic(path, data, mode=0o600):
+    d = os.path.dirname(path)
+    fd, tmp = tempfile.mkstemp(dir=d, prefix="." + os.path.basename(path) + ".")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+            f.write("\n")
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+def is_macshell_cfg(cfg):
+    if not isinstance(cfg, dict):
+        return False
+    bar = cfg.get("bar")
+    if isinstance(bar, dict) and bar.get("id") == "gopi.wacos-bar":
+        return True
+    dock = cfg.get("dock")
+    if isinstance(dock, dict) and dock.get("id") == "gopi.wacos-dock":
+        return True
+    for p in cfg.get("plugins", []):
+        if isinstance(p, dict):
+            pid = str(p.get("id", ""))
+            if pid.startswith("gopi.wacos-") or pid == "gopi.lock":
+                return True
+    return False
+
+def canonical(cfg):
+    return json.dumps(cfg, sort_keys=True, separators=(",", ":"))
+
+def gsettings_get(key):
+    if not shutil.which("gsettings"):
+        return ""
+    try:
+        out = subprocess.check_output(
+            ["gsettings", "get", "org.gnome.desktop.interface", key],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        if len(out) >= 2 and out[0] == "'" and out[-1] == "'":
+            return out[1:-1]
+        return out
+    except Exception:
+        return ""
+
+def gsettings_set(key, value):
+    if not value or not shutil.which("gsettings"):
+        return
+    if gsettings_get(key) != value:
+        subprocess.run(
+            ["gsettings", "set", "org.gnome.desktop.interface", key, value],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+
+def set_hypr_cursor(name, size):
+    if name and shutil.which("hyprctl"):
+        subprocess.run(
+            ["hyprctl", "setcursor", name, str(size)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+
+cur = load_json(shell_path)
+was_active = os.path.exists(active_path)
+cur_is_mac = is_macshell_cfg(cur)
+
+if is_mac:
+    if not os.path.exists(mac_path):
+        print("NOCHANGE")
+        sys.exit(0)
+    # Capture user tweaks made while on any non-MacShell theme.
+    if not was_active and not cur_is_mac:
+        write_atomic(base_path, cur)
+    # Capture desktop gsettings baseline once before applying MacShell values.
+    if not was_active and not os.path.exists(desk_base_path):
+        write_atomic(
+            desk_base_path,
+            {
+                "icon_theme": gsettings_get("icon-theme") or "Adwaita",
+                "cursor_theme": gsettings_get("cursor-theme") or "default",
+                "font_name": gsettings_get("font-name") or "Adwaita Sans 11",
+            },
+        )
+    elif not os.path.exists(desk_base_path):
+        cur_cursor = gsettings_get("cursor-theme")
+        cur_icon = gsettings_get("icon-theme")
+        cur_font = gsettings_get("font-name")
+        if cur_cursor != mac_cursor and cur_icon not in (mac_icon_dark, mac_icon_light) and cur_font != mac_font:
+            write_atomic(
+                desk_base_path,
+                {
+                    "icon_theme": cur_icon or "Adwaita",
+                    "cursor_theme": cur_cursor or "default",
+                    "font_name": cur_font or "Adwaita Sans 11",
+                },
+            )
+
+    mac_cfg = load_json(mac_path)
+    changed = canonical(cur) != canonical(mac_cfg)
+    if changed:
+        write_atomic(shell_path, mac_cfg)
+    with open(active_path, "w", encoding="utf-8") as f:
+        f.write(target + "\n")
+
+    # Apply MacShell cursor, dark/light icon theme, and Inter UI font.
+    target_icon = mac_icon_light if target == "macshell-light" else mac_icon_dark
+    gsettings_set("cursor-theme", mac_cursor)
+    gsettings_set("icon-theme", target_icon)
+    gsettings_set("font-name", mac_font)
+    set_hypr_cursor(mac_cursor, mac_cursor_size)
+
+    print("CHANGED" if changed else "NOCHANGE")
+else:
+    if was_active or cur_is_mac:
+        if os.path.exists(base_path):
+            base_cfg = load_json(base_path)
+            changed = canonical(cur) != canonical(base_cfg)
+            if changed:
+                write_atomic(shell_path, base_cfg)
+        else:
+            changed = False
+        # Restore baseline cursor, icon theme, and UI font verbatim.
+        if os.path.exists(desk_base_path):
+            db = load_json(desk_base_path)
+            gsettings_set("icon-theme", db.get("icon_theme", "Adwaita"))
+            gsettings_set("cursor-theme", db.get("cursor_theme", "default"))
+            gsettings_set("font-name", db.get("font_name", "Adwaita Sans 11"))
+            set_hypr_cursor(db.get("cursor_theme", "default"), mac_cursor_size)
+        if os.path.exists(active_path):
+            os.unlink(active_path)
+        print("CHANGED" if changed else "NOCHANGE")
+    else:
+        print("NOCHANGE")
+PY
+)
+  if [[ $res == "CHANGED" ]]; then
+    shell_changed=1
+  fi
+fi
+
+if (( hypr_changed )); then
+  if command -v hyprctl >/dev/null 2>&1; then
+    hyprctl reload >/dev/null 2>&1 || true
+  fi
+fi
+
+if (( shell_changed )); then
+  if command -v omarchy-shell >/dev/null 2>&1; then
+    omarchy-shell shell reloadPlugins >/dev/null 2>&1 || omarchy-shell shell reloadConfig >/dev/null 2>&1 || true
+    sleep 1
+  fi
+fi

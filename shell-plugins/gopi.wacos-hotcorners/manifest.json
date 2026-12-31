@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-hotcorners",
+  "name": "WacOS Hot Corners",
+  "version": "1.0.0",
+  "author": "gopi",
+  "description": "Zero-idle-overhead macOS Hot Corners service with four tiny corner trigger zones, configurable dwell delay, per-corner cooldown, subtle liquid-glass dwell glow, and allowlisted shell actions.",
+  "kinds": [
+    "service"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "HotCorners.qml"
+  }
+}

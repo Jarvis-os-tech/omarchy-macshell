@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Photo Booth
+Comment=macOS-style camera booth with live filters, countdown shutter, and filmstrip gallery
+Exec=wacos-photo-booth %f
+Icon=wacos-photo-booth
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=camera;webcam;photo;video;selfie;filters;booth;macos;
+StartupWMClass=wacos-photo-booth

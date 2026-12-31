@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-dock",
+  "name": "WacOS Liquid Glass Dock",
+  "version": "1.1.0",
+  "author": "gopi",
+  "description": "macOS Tahoe-inspired liquid-glass dock with smooth parabolic magnification, Downloads and Documents stacks (grid and fan views), dynamic Trash with confirmation, Finder/Launchpad launchers, context menus, and workspace-aware autohide.",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Dock.qml"
+  }
+}

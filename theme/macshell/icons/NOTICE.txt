@@ -1,0 +1,3 @@
+MacTahoe PNG icons copied from WacOS/WacOS_2.0/icones/tahoe/ (vinceliuice, GPL-3.0; see CREDITOS.txt).
+Note: WhatsApp.png, Reminders.png, Time Machine.png, QuickTime Player.png originate from macOSicons.com per CREDITOS.txt.
+Apple.png copied from WacOS/WacOS_2.0/icones/sequoia/Apple.png (personal use only per WacOS LEIA-ME.txt; do not redistribute).

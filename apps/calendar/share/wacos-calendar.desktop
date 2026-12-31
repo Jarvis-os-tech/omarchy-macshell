@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=macOS-style local calendar with Day, Week, Month views and .ics import/export
+Exec=wacos-calendar %f
+Icon=wacos-calendar
+Terminal=false
+Categories=Office;Calendar;
+Keywords=events;schedule;ics;agenda;macos;
+StartupWMClass=wacos-calendar

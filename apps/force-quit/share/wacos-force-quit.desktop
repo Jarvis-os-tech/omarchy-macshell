@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Force Quit
+Comment=macOS-style Force Quit Applications dialog for Hyprland windows
+Exec=/home/gopi/.local/bin/wacos-force-quit
+Icon=wacos-force-quit
+Terminal=false
+Categories=System;
+Keywords=force;quit;kill;close;window;hyprland;omarchy;
+StartupWMClass=wacos-force-quit

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "gopi.wacos-overlays",
+  "name": "WacOS Overlays",
+  "version": "1.0.0",
+  "author": "gopi",
+  "description": "macOS-style Mission Control, Spaces, App Switcher, Notification Center, Power Dialog, Quick Look, and Assistant overlays",
+  "kinds": [
+    "overlay",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Overlays.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WacOS Overlays",
+    "description": "Quick launcher for Mission Control, Spaces, Notification Center, Quick Look, Assistant, and Power Dialog",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

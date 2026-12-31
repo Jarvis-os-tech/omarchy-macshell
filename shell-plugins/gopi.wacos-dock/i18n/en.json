@@ -1,0 +1,55 @@
+{
+  "finderTooltip": "Files",
+  "openHome": "Home",
+  "appsTooltip": "Launchpad",
+  "openLaunchpad": "Open Launchpad",
+  "openAppsMenu": "Applications Menu",
+  "open": "Open",
+  "focus": "Focus",
+  "newWindow": "New Window",
+  "keepInDock": "Keep in Dock",
+  "removeFromDock": "Remove from Dock",
+  "showInFolder": "Show in Folder",
+  "quit": "Quit",
+  "forceQuit": "Force Quit",
+  "downloadsTooltip": "Downloads",
+  "downloadsTitle": "Downloads",
+  "documentsTooltip": "Documents",
+  "documentsTitle": "Documents",
+  "stackEmpty": "This folder is empty",
+  "stackLoading": "Loading...",
+  "stackError": "Unable to load folder",
+  "stackViewGrid": "Grid",
+  "stackViewFan": "Fan",
+  "stackViewAsGrid": "View as Grid",
+  "stackViewAsFan": "View as Fan",
+  "stackRefresh": "Refresh",
+  "showStack": "Show Stack",
+  "openDownloads": "Open Downloads",
+  "openDocuments": "Open Documents",
+  "openInFiles": "Open in Files",
+  "trashTooltip": "Trash",
+  "trashTooltipCount": {
+    "one": "Trash (%1 item)",
+    "other": "Trash (%1 items)"
+  },
+  "trashEmptyStatus": "Trash is empty",
+  "trashItemCount": {
+    "one": "%1 item",
+    "other": "%1 items"
+  },
+  "openTrash": "Open Trash",
+  "emptyTrash": "Empty Trash",
+  "emptyTrashMenu": "Empty Trash...",
+  "emptyTrashTitle": "Empty Trash?",
+  "emptyTrashConfirmBody": {
+    "one": "Permanently remove %1 item in Trash? This cannot be undone.",
+    "other": "Permanently remove %1 items in Trash? This cannot be undone."
+  },
+  "cancel": "Cancel",
+  "stackCount": {
+    "one": "%1 item",
+    "other": "%1 items"
+  },
+  "windowCountFallback": "Window %1"
+}
